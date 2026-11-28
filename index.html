@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Smart Task Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">Task<span>Flow.</span></div>
+
+            <nav class="sidebar-nav">
+                <p class="menu-title">MENU</p>
+
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="tasks">
+                    <span class="nav-icon">☑</span> My Tasks
+                </a>
+
+                <a href="#" class="nav-link" data-page="important">
+                    <span class="nav-icon">★</span> Important
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Stay focused.</p>
+                <small>One task at a time.</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>My Dashboard</h1>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+                    <span>My Workspace</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats -->
+            <section class="stats-container">
+
+                <div class="stat-card total-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-icon">📋</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>All your tasks</p>
+                </div>
+
+                <div class="stat-card completed-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks finished</p>
+                </div>
+
+                <div class="stat-card pending-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-icon">⏳</span>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <p>Tasks remaining</p>
+                </div>
+
+            </section>
+
+            <!-- Daily Progress -->
+            <section class="progress-section">
+
+                <div class="progress-header">
+                    <div>
+                        <h2>Daily Progress</h2>
+                        <p>Keep going! You're doing great.</p>
+                    </div>
+
+                    <div class="progress-percent" id="progressPercent">0%</div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p class="progress-message" id="progressMessage">
+                    Start completing tasks to track your progress 🚀
+                </p>
+
+            </section>
+
+            <!-- Tasks -->
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-subtitle">YOUR WORKSPACE</p>
+                        <h2 id="taskHeading">My Tasks</h2>
+                        <p id="taskSubheading">Manage your daily activities</p>
+                    </div>
+
+                    <button class="add-task-btn" id="addTaskBtn">
+                        <span>＋</span> Add New Task
+                    </button>
+                </div>
+
+                <!-- Search -->
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="searchInput" placeholder="Search your tasks...">
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <!-- Task List -->
+                <div id="taskList" class="task-list"></div>
+
+            </section>
+
+            <footer class="footer">
+                <p>Made with ❤️ &nbsp; TaskFlow</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
